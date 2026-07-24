@@ -1,5 +1,23 @@
 # HANDOFF — redmine_close_with_open_subtasks
 
+## 2026-07-24 (ter) — fix : patch jamais appliqué (v0.0.2)
+
+- Symptôme remonté par Vincent sur Redmine 7 : plugin listé dans l'admin mais
+  statuts fermés toujours absents de la liste pour un parent avec sous-tâche
+  ouverte.
+- Cause (vérifiée dans les sources 5.0-stable → 7.0-stable) : depuis Redmine
+  5.0, `PluginLoader.load` exécute les init.rb DANS un bloc `to_prepare`. Un
+  `Rails.application.config.to_prepare` imbriqué dans init.rb est enregistré
+  après l'initialisation de Rails → jamais installé sur le reloader → jamais
+  exécuté. Le `Issue.prepend` était donc du code mort.
+- Fix : `Issue.prepend` directement au niveau racine d'init.rb (rejoué à
+  chaque reload par le loader). `require_relative` supprimé : `lib/` du plugin
+  est dans les chemins zeitwerk (`PluginLoader.add_autoload_paths`), le module
+  est autoloadé.
+- Vérifié dans les sources 7.0-stable : `new_statuses_allowed_to` filtre bien
+  les statuts fermés via `unless closable?` → la surcharge suffit toujours.
+- Version bumpée à 0.0.2.
+
 ## 2026-07-24 (bis) — renommage pour clone direct
 
 - Le dépôt public est https://github.com/EnhydraV/redmine_close_with_open_subtasks
