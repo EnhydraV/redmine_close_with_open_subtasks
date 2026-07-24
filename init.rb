@@ -1,6 +1,6 @@
-require_relative 'lib/close_with_open_subtasks/issue_patch'
+require_relative 'lib/redmine_close_with_open_subtasks/issue_patch'
 
-Redmine::Plugin.register :close_with_open_subtasks do
+Redmine::Plugin.register :redmine_close_with_open_subtasks do
   name 'Close With Open Subtasks'
   author 'Vincent Vanwaelscappel'
   description 'Permet de fermer un ticket même si des sous-tickets sont encore ouverts (le blocage par relations "bloqué par" est conservé)'
@@ -12,5 +12,5 @@ Redmine::Plugin.register :close_with_open_subtasks do
 end
 
 Rails.application.config.to_prepare do
-  Issue.prepend CloseWithOpenSubtasks::IssuePatch
+  Issue.prepend RedmineCloseWithOpenSubtasks::IssuePatch
 end

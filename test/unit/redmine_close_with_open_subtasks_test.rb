@@ -1,6 +1,6 @@
 require File.expand_path('../../../../../test/test_helper', __FILE__)
 
-class CloseWithOpenSubtasksTest < ActiveSupport::TestCase
+class RedmineCloseWithOpenSubtasksTest < ActiveSupport::TestCase
   fixtures :projects, :users, :email_addresses, :roles, :members, :member_roles,
            :trackers, :projects_trackers, :enabled_modules,
            :issue_statuses, :issues, :enumerations, :issue_relations,

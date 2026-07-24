@@ -1,4 +1,4 @@
-module CloseWithOpenSubtasks
+module RedmineCloseWithOpenSubtasks
   # Surcharge de Issue#closable? (introduit par Redmine 5.0, ticket #6320).
   # Le cœur s'appuie dessus dans new_statuses_allowed_to pour retirer les
   # statuts fermés du workflow : la surcharge couvre donc l'interface web,

@@ -32,24 +32,22 @@ No table, no migration, no settings.
 
 ```bash
 cd /path/to/redmine/plugins
-git clone https://github.com/EnhydraV/redmine_close_with_open_subtasks.git close_with_open_subtasks
+git clone https://github.com/EnhydraV/redmine_close_with_open_subtasks.git
 ```
 
 Then restart Redmine. No migration to run.
 
-The target directory must be named `close_with_open_subtasks` (the name
-registered in `init.rb`), not the repository name.
-
 ## Uninstall
 
-Remove the `plugins/close_with_open_subtasks` directory and restart Redmine.
+Remove the `plugins/redmine_close_with_open_subtasks` directory and restart
+Redmine.
 
 ## Tests
 
 From the Redmine root directory:
 
 ```bash
-bundle exec rake redmine:plugins:test NAME=close_with_open_subtasks
+bundle exec rake redmine:plugins:test NAME=redmine_close_with_open_subtasks
 ```
 
 ## License

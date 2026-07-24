@@ -1,4 +1,19 @@
-# HANDOFF — close_with_open_subtasks
+# HANDOFF — redmine_close_with_open_subtasks
+
+## 2026-07-24 (bis) — renommage pour clone direct
+
+- Le dépôt public est https://github.com/EnhydraV/redmine_close_with_open_subtasks
+  et Vincent veut qu'un `git clone` simple suffise (dossier =
+  `redmine_close_with_open_subtasks`). Or Redmine exige que l'id enregistré
+  corresponde au nom du dossier du plugin (sinon `PluginNotFound` au boot).
+- Renommé en conséquence : id du plugin `:redmine_close_with_open_subtasks`,
+  namespace `RedmineCloseWithOpenSubtasks`, `lib/redmine_close_with_open_subtasks/`,
+  test `test/unit/redmine_close_with_open_subtasks_test.rb`, README (clone simple,
+  `NAME=redmine_close_with_open_subtasks` pour les tests).
+- README traduit en anglais (dépôt public). LICENSE : l'IDE de Vincent la repasse
+  en CRLF ; on la garde en LF (proposer `.gitattributes` si ça se reproduit).
+- Identité git configurée en local dans le dépôt (Vincent Vanwaelscappel /
+  vincent@cubedesigners.com). Pas de remote configuré à ce stade.
 
 ## 2026-07-24
 
